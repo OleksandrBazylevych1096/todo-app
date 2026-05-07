@@ -11,7 +11,7 @@ import {
 } from "@/shared/ui/dialog";
 
 import { useDeleteTodo } from "./useDeleteTodo";
-import type { Todo } from "@/pages/TodoList/api/todosApi";
+import type { Todo } from "../../../../api/todosApi";
 
 type DeleteTodoDialogProps = {
   listId: string;

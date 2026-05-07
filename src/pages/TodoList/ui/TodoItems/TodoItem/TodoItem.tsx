@@ -1,5 +1,5 @@
-import type { Todo } from "@/pages/TodoList/api/todosApi";
-import type { UserRole } from "@/pages/TodoList/lib/useUserRole";
+import type { Todo } from "../../../api/todosApi";
+import type { UserRole } from "../../../lib/useUserRole";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Checkbox } from "@/shared/ui/checkbox";
 import { EditTodoDialog } from "./EditTodo/EditTodoDialog";

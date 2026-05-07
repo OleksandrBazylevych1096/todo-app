@@ -8,7 +8,7 @@ import {
 } from "@/shared/ui/card";
 
 import { TodoLists } from "./TodoLists/TodoLists";
-import { CreateTodoListDialog } from "./TodoLists/TodoListsItem/CreateTodoList/CreateTodoListDialog";
+import { CreateTodoListDialog } from "./TodoLists/TodoListItem/CreateTodoList/CreateTodoListDialog";
 
 export function HomePage() {
   const { isLoading: isAuthLoading, user } = useAuth();

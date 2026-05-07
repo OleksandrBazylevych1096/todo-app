@@ -1,4 +1,4 @@
-import { toggleTodo, type Todo } from "@/pages/TodoList/api/todosApi";
+import { toggleTodo, type Todo } from "../../../../api/todosApi";
 import { getTodosQueryKey } from "@/shared/lib/queryKeys";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 

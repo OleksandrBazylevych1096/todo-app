@@ -10,14 +10,14 @@ type TodoListItemProps = {
   todoList: TodoList;
 };
 
-export function TodoListsItem({ todoList }: TodoListItemProps) {
+export function TodoListItem({ todoList }: TodoListItemProps) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const isOwner = user?.uid === todoList.userId;
 
   const handleCardClick = () => {
     navigate(`/todo-list/${todoList.id}`);
-  }
+  };
 
   return (
     <Card
@@ -34,10 +34,7 @@ export function TodoListsItem({ todoList }: TodoListItemProps) {
           )}
         </div>
         {isOwner && (
-          <div
-            className="flex gap-2"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
             <EditTodoListDialog todoList={todoList} />
             <DeleteTodoListDialog todoList={todoList} />
           </div>

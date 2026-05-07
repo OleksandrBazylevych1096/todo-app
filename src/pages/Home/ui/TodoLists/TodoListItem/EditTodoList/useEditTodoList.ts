@@ -1,11 +1,11 @@
-import { updateTodoListTitle } from "@/pages/Home/api/todoListsApi";
+import { updateTodoListTitle } from "../../../../api/todoListsApi";
 import type { TodoList } from "@/shared/types/todoList";
 import { getTodoListsQueryKey } from "@/shared/lib/queryKeys";
 import {
   todoListSchema,
   type TodoListFormValues,
-} from "@/pages/Home/todoListSchema";
-import { zodResolver } from "@hookform/resolvers/zod/dist/zod.js";
+} from "../../../../todoListSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";

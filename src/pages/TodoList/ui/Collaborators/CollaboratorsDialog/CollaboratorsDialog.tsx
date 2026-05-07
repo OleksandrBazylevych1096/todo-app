@@ -17,8 +17,9 @@ import {
 } from "@/shared/ui/select";
 import { Field, FieldError, FieldLabel } from "@/shared/ui/field";
 import { UserPlusIcon } from "lucide-react";
+import { useState } from "react";
 import type { CollaboratorRole } from "@/shared/types/todoList";
-import type { TodoListDetail } from "@/pages/TodoList/api/getTodoListByIdApi";
+import type { TodoListDetail } from "../../../api/getTodoListByIdApi";
 
 import { useAddCollaborator } from "./useAddCollaborator";
 
@@ -27,6 +28,7 @@ type CollaboratorsDialogProps = {
 };
 
 export function CollaboratorsDialog({ todoList }: CollaboratorsDialogProps) {
+  const [open, setOpen] = useState(false);
   const {
     email,
     setEmail,
@@ -39,10 +41,11 @@ export function CollaboratorsDialog({ todoList }: CollaboratorsDialogProps) {
     listId: todoList.id,
     ownerUid: todoList.userId,
     currentCollaboratorUids: todoList.collaboratorUids,
+    onSuccess: () => setOpen(false),
   });
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline">
           <UserPlusIcon />

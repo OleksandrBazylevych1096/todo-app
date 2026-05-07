@@ -1,4 +1,4 @@
-import { deleteTodoList } from "@/pages/Home/api/todoListsApi";
+import { deleteTodoList } from "../../../../api/todoListsApi";
 import type { TodoList } from "@/shared/types/todoList";
 import { getTodoListsQueryKey } from "@/shared/lib/queryKeys";
 import { useQueryClient, useMutation } from "@tanstack/react-query";

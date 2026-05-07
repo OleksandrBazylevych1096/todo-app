@@ -10,8 +10,8 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { UsersIcon } from "lucide-react";
 import type { CollaboratorRole } from "@/shared/types/todoList";
-import type { TodoListDetail } from "@/pages/TodoList/api/getTodoListByIdApi";
-import type { UserRole } from "@/pages/TodoList/lib/useUserRole";
+import type { TodoListDetail } from "../../../api/getTodoListByIdApi";
+import type { UserRole } from "../../../lib/useUserRole";
 
 import { useRemoveCollaborator } from "./useRemoveCollaborator";
 import { useUpdateCollaboratorRole } from "./useUpdateCollaboratorRole";
@@ -52,7 +52,9 @@ export function CollaboratorsList({ todoList, role }: CollaboratorsListProps) {
               key={uid}
               className="grid grid-cols-[1fr_auto] items-center gap-2 rounded-lg border px-3 py-2"
             >
-              <span className="truncate text-sm">{collab.email}</span>
+              <span className="truncate text-sm leading-4 ">
+                {collab.email}
+              </span>
               <div className="flex items-center gap-2">
                 {isOwner ? (
                   <Select

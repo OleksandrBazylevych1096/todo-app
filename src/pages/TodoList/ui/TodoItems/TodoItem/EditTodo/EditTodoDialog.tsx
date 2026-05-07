@@ -11,7 +11,7 @@ import {
 import { Field, FieldError, FieldLabel } from "@/shared/ui/field";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
-import { type Todo } from "@/pages/TodoList/api/todosApi";
+import { type Todo } from "../../../../api/todosApi";
 
 import { useEditTodo } from "./useEditTodo";
 

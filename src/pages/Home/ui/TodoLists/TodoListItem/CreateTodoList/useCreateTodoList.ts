@@ -1,9 +1,9 @@
-import { createTodoList } from "@/pages/Home/api/todoListsApi";
+import { createTodoList } from "../../../../api/todoListsApi";
 import { getTodoListsQueryKey } from "@/shared/lib/queryKeys";
 import {
   todoListSchema,
   type TodoListFormValues,
-} from "@/pages/Home/todoListSchema";
+} from "../../../../todoListSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState } from "react";

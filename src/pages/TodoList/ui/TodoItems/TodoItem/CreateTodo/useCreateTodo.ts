@@ -1,9 +1,9 @@
-import { createTodo } from "@/pages/TodoList/api/todosApi";
+import { createTodo } from "../../../../api/todosApi";
 import { getTodosQueryKey } from "@/shared/lib/queryKeys";
 import {
   todoSchema,
   type TodoFormValues,
-} from "@/pages/TodoList/todoSchema";
+} from "../../../../todoSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState } from "react";

@@ -2,7 +2,7 @@ import { getUserByEmail } from "@/shared/api/usersApi";
 import {
   addCollaborator,
   type CollaboratorRole,
-} from "@/pages/TodoList/api/collaboratorsApi";
+} from "../../../api/collaboratorsApi";
 import {
   getTodoListDetailQueryKey,
   getTodoListsQueryKey,
@@ -14,12 +14,14 @@ type UseAddCollaboratorOptions = {
   listId: string;
   ownerUid: string;
   currentCollaboratorUids: string[];
+  onSuccess?: () => void;
 };
 
 export const useAddCollaborator = ({
   listId,
   ownerUid,
   currentCollaboratorUids,
+  onSuccess,
 }: UseAddCollaboratorOptions) => {
   const queryClient = useQueryClient();
   const [email, setEmail] = useState("");
@@ -39,6 +41,7 @@ export const useAddCollaborator = ({
       ]);
       setEmail("");
       setError(null);
+      onSuccess?.();
     },
     onError: () => {
       setError("Could not add collaborator. Please try again.");

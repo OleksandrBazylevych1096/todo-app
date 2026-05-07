@@ -1,5 +1,7 @@
-import { updateCollaboratorRole } from "@/pages/TodoList/api/collaboratorsApi";
-import type { CollaboratorRole } from "@/pages/TodoList/api/collaboratorsApi";
+import {
+  updateCollaboratorRole,
+  type CollaboratorRole,
+} from "../../../api/collaboratorsApi";
 import {
   getTodoListDetailQueryKey,
   getTodoListsQueryKey,
@@ -31,7 +33,11 @@ export const useUpdateCollaboratorRole = ({
     },
   });
 
-  const handleUpdateRole = (uid: string, email: string, role: CollaboratorRole) => {
+  const handleUpdateRole = (
+    uid: string,
+    email: string,
+    role: CollaboratorRole,
+  ) => {
     updateRoleMutation.mutate({ listId, uid, email, role });
   };
 

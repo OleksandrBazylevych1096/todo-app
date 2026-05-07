@@ -18,11 +18,12 @@ import { getTodoListDetailQueryKey } from "@/shared/lib/queryKeys";
 import { useUserRole } from "../lib/useUserRole";
 import { TodoItems } from "./TodoItems/TodoItems";
 import { CreateTodoDialog } from "./TodoItems/TodoItem/CreateTodo/CreateTodoDialog";
-import { CollaboratorsList } from "./Collaborators/ColaboratorsList/CollaboratorsList";
+import { CollaboratorsList } from "./Collaborators/CollaboratorsList/CollaboratorsList";
 import { CollaboratorsDialog } from "./Collaborators/CollaboratorsDialog/CollaboratorsDialog";
 
 export function TodoListPage() {
   const { id } = useParams<{ id: string }>();
+  const listId = id;
   const { isLoading: isAuthLoading, user } = useAuth();
 
   const {
@@ -30,9 +31,9 @@ export function TodoListPage() {
     error: todoListError,
     isLoading: isTodoListLoading,
   } = useQuery({
-    queryKey: getTodoListDetailQueryKey(id!),
-    queryFn: () => getTodoListById(id!),
-    enabled: Boolean(id) && Boolean(user),
+    queryKey: getTodoListDetailQueryKey(listId ?? ""),
+    queryFn: () => getTodoListById(listId ?? ""),
+    enabled: Boolean(listId) && Boolean(user),
   });
 
   const role = useUserRole(todoList);
@@ -53,6 +54,16 @@ export function TodoListPage() {
           <CardTitle>Tasks</CardTitle>
           <CardDescription>Sign in to manage your tasks.</CardDescription>
         </CardHeader>
+      </Card>
+    );
+  }
+
+  if (!listId) {
+    return (
+      <Card className="mx-auto max-w-xl">
+        <CardContent className="text-destructive">
+          Todo list id is missing.
+        </CardContent>
       </Card>
     );
   }
@@ -85,7 +96,7 @@ export function TodoListPage() {
       </div>
 
       <div className="flex gap-2">
-        {canEdit && <CreateTodoDialog listId={id!} />}
+        {canEdit && <CreateTodoDialog listId={listId} />}
         {role === "owner" && todoList && (
           <CollaboratorsDialog todoList={todoList} />
         )}
@@ -93,7 +104,7 @@ export function TodoListPage() {
 
       {todoList && <CollaboratorsList todoList={todoList} role={role} />}
 
-      <TodoItems listId={id!} role={role} />
+      <TodoItems listId={listId} role={role} />
     </section>
   );
 }

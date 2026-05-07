@@ -1,4 +1,4 @@
-import { removeCollaborator } from "@/pages/TodoList/api/collaboratorsApi";
+import { removeCollaborator } from "../../../api/collaboratorsApi";
 import {
   getTodoListDetailQueryKey,
   getTodoListsQueryKey,

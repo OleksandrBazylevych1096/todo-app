@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/shared/ui/card";
 
 import { getTodoLists } from "../../api/todoListsApi";
-import { TodoListsItem } from "./TodoListsItem/TodoListsItem";
+import { TodoListItem } from "./TodoListItem/TodoListItem";
 import { getTodoListsQueryKey } from "@/shared/lib/queryKeys";
 
 type TodoListsProps = {
@@ -49,7 +49,7 @@ export function TodoLists({ userId }: TodoListsProps) {
   return (
     <div className="grid gap-3">
       {todoLists.map((todoList) => (
-        <TodoListsItem key={todoList.id} todoList={todoList} />
+        <TodoListItem key={todoList.id} todoList={todoList} />
       ))}
     </div>
   );

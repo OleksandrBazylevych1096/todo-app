@@ -1,5 +1,5 @@
 import { useAuth } from "@/shared/lib/auth/useAuth";
-import type { TodoListDetail } from "@/pages/TodoList/api/getTodoListByIdApi";
+import type { TodoListDetail } from "../api/getTodoListByIdApi";
 
 export type UserRole = "owner" | "admin" | "viewer" | null;
 
