@@ -1,6 +1,6 @@
 import type { RouteObject } from "react-router";
 
-import { HomePage } from "@/pages/Home/Home";
+import { HomePage } from "@/pages/Home/ui/Home";
 import { LoginPage } from "@/pages/Login/Login";
 import { NotFoundPage } from "@/pages/NotFound/NotFound";
 import { RegisterPage } from "@/pages/Register/Register";
