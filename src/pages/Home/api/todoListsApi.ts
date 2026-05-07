@@ -13,8 +13,9 @@ import {
 } from "firebase/firestore";
 
 import { db } from "@/shared/config/firebase";
+import { getUniqueTitle } from "@/shared/lib/getUniqueTitle";
 
-const TODO_LISTS_COLLECTION = "todoLists";
+export const TODO_LISTS_COLLECTION = "todoLists";
 
 export type TodoList = {
   id: string;
@@ -56,16 +57,6 @@ export async function createTodoList({ title, userId }: CreateTodoListPayload) {
   });
 }
 
-function getUniqueTitle(title: string, existingTitles: Set<string>): string {
-  if (!existingTitles.has(title)) return title;
-
-  let counter = 1;
-  while (existingTitles.has(`${title} (${counter})`)) {
-    counter++;
-  }
-
-  return `${title} (${counter})`;
-}
 
 export async function updateTodoListTitle({
   id,
