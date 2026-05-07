@@ -14,9 +14,10 @@ import { useCreateTodoList } from "./useCreateTodoList";
 
 type CreateTodoListDialogProps = {
   userId: string;
+  ownerEmail: string;
 };
 
-export function CreateTodoListDialog({ userId }: CreateTodoListDialogProps) {
+export function CreateTodoListDialog({ userId, ownerEmail }: CreateTodoListDialogProps) {
   const {
     errors,
     open,
@@ -25,7 +26,7 @@ export function CreateTodoListDialog({ userId }: CreateTodoListDialogProps) {
     register,
     handleSubmit,
     isCreating,
-  } = useCreateTodoList(userId);
+  } = useCreateTodoList(userId, ownerEmail);
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>

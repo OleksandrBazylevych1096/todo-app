@@ -14,9 +14,12 @@ import { Button } from "@/shared/ui/button";
 import { routePaths } from "@/shared/config/routePaths";
 
 import { getTodoListById } from "../api/getTodoListByIdApi";
-import { getTodoListDetailQueryKey } from "../lib/getTodosQueryKey";
+import { getTodoListDetailQueryKey } from "@/shared/lib/queryKeys";
+import { useUserRole } from "../lib/useUserRole";
 import { TodoItems } from "./TodoItems/TodoItems";
 import { CreateTodoDialog } from "./TodoItems/TodoItem/CreateTodo/CreateTodoDialog";
+import { CollaboratorsList } from "./Collaborators/ColaboratorsList/CollaboratorsList";
+import { CollaboratorsDialog } from "./Collaborators/CollaboratorsDialog/CollaboratorsDialog";
 
 export function TodoListPage() {
   const { id } = useParams<{ id: string }>();
@@ -31,6 +34,9 @@ export function TodoListPage() {
     queryFn: () => getTodoListById(id!),
     enabled: Boolean(id) && Boolean(user),
   });
+
+  const role = useUserRole(todoList);
+  const canEdit = role === "owner" || role === "admin";
 
   if (isAuthLoading || isTodoListLoading) {
     return (
@@ -78,11 +84,16 @@ export function TodoListPage() {
         </p>
       </div>
 
-      <div>
-        <CreateTodoDialog listId={id} />
+      <div className="flex gap-2">
+        {canEdit && <CreateTodoDialog listId={id!} />}
+        {role === "owner" && todoList && (
+          <CollaboratorsDialog todoList={todoList} />
+        )}
       </div>
 
-      <TodoItems listId={id} />
+      {todoList && <CollaboratorsList todoList={todoList} role={role} />}
+
+      <TodoItems listId={id!} role={role} />
     </section>
   );
 }

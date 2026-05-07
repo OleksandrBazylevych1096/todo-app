@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { onIdTokenChanged, type User } from "firebase/auth";
 
 import { auth } from "@/shared/config/firebase";
-import { logoutUser } from "@/shared/api/logoutUser";
+import { logoutUser, saveUserProfile } from "@/shared/api/usersApi";
 import {
   AuthContext,
   type AuthContextValue,
@@ -33,6 +33,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       const idToken = await currentUser.getIdToken();
       setToken(idToken);
       localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, idToken);
+      saveUserProfile(currentUser);
       setIsLoading(false);
     });
 

@@ -4,13 +4,15 @@ import { Card, CardContent } from "@/shared/ui/card";
 
 import { getTodos } from "../../api/todosApi";
 import { TodoItem } from "./TodoItem/TodoItem";
-import { getTodosQueryKey } from "../../lib/getTodosQueryKey";
+import { getTodosQueryKey } from "@/shared/lib/queryKeys";
+import type { UserRole } from "../../lib/useUserRole";
 
 type TodoItemsProps = {
   listId: string;
+  role: UserRole;
 };
 
-export function TodoItems({ listId }: TodoItemsProps) {
+export function TodoItems({ listId, role }: TodoItemsProps) {
   const {
     data: todos = [],
     error: todosError,
@@ -49,7 +51,7 @@ export function TodoItems({ listId }: TodoItemsProps) {
   return (
     <div className="grid gap-3">
       {todos.map((todo) => (
-        <TodoItem key={todo.id} listId={listId} todo={todo} />
+        <TodoItem key={todo.id} listId={listId} todo={todo} role={role} />
       ))}
     </div>
   );

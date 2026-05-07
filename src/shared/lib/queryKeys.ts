@@ -1,3 +1,6 @@
+export const getTodoListsQueryKey = (userId: string) =>
+  ["todoLists", userId] as const;
+
 export const getTodosQueryKey = (listId: string) =>
   ["todos", listId] as const;
 

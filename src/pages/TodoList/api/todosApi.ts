@@ -13,7 +13,7 @@ import {
 
 import { db } from "@/shared/config/firebase";
 import { getUniqueTitle } from "@/shared/lib/getUniqueTitle";
-import { TODO_LISTS_COLLECTION } from "@/pages/Home/api/todoListsApi";
+import { TODO_LISTS_COLLECTION } from "@/shared/config/collections";
 
 const TODOS_SUBCOLLECTION = "todos";
 

@@ -14,20 +14,14 @@ import {
 
 import { db } from "@/shared/config/firebase";
 import { getUniqueTitle } from "@/shared/lib/getUniqueTitle";
-
-export const TODO_LISTS_COLLECTION = "todoLists";
-
-export type TodoList = {
-  id: string;
-  title: string;
-  userId: string;
-  createdAt: Timestamp | null;
-  updatedAt: Timestamp | null;
-};
+import { TODO_LISTS_COLLECTION } from "@/shared/config/collections";
+import { parseCollaborators } from "@/shared/lib/parseCollaborators";
+import type { TodoList } from "@/shared/types/todoList";
 
 type CreateTodoListPayload = {
   title: string;
   userId: string;
+  ownerEmail: string;
 };
 
 type UpdateTodoListTitlePayload = {
@@ -38,7 +32,7 @@ type UpdateTodoListTitlePayload = {
 
 const todoListsCollection = collection(db, TODO_LISTS_COLLECTION);
 
-export async function createTodoList({ title, userId }: CreateTodoListPayload) {
+export async function createTodoList({ title, userId, ownerEmail }: CreateTodoListPayload) {
   const snapshot = await getDocs(
     query(todoListsCollection, where("userId", "==", userId)),
   );
@@ -52,6 +46,9 @@ export async function createTodoList({ title, userId }: CreateTodoListPayload) {
   return addDoc(todoListsCollection, {
     title: uniqueTitle,
     userId,
+    ownerEmail,
+    collaborators: {},
+    collaboratorUids: [],
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
@@ -69,7 +66,7 @@ export async function updateTodoListTitle({
 
   const existingTitles = new Set(
     snapshot.docs
-      .filter((d) => d.id !== id) // виключаємо поточний список
+      .filter((d) => d.id !== id)
       .map((d) => String(d.data().title ?? "")),
   );
 
@@ -84,24 +81,51 @@ export function deleteTodoList(id: string) {
   return deleteDoc(doc(db, TODO_LISTS_COLLECTION, id));
 }
 
+function parseTodoListDoc(snapshotDoc: import("firebase/firestore").QueryDocumentSnapshot): TodoList {
+  const data = snapshotDoc.data();
+
+  return {
+    id: snapshotDoc.id,
+    title: String(data.title ?? ""),
+    userId: String(data.userId ?? ""),
+    ownerEmail: String(data.ownerEmail ?? ""),
+    collaborators: parseCollaborators(data.collaborators ?? {}),
+    collaboratorUids: Array.isArray(data.collaboratorUids)
+      ? data.collaboratorUids.map(String)
+      : [],
+    createdAt: (data.createdAt as Timestamp | null) ?? null,
+    updatedAt: (data.updatedAt as Timestamp | null) ?? null,
+  };
+}
+
 export async function getTodoLists(userId: string): Promise<TodoList[]> {
-  const todoListsQuery = query(
+  const ownedQuery = query(
     todoListsCollection,
     where("userId", "==", userId),
     orderBy("createdAt", "desc"),
   );
 
-  const snapshot = await getDocs(todoListsQuery);
+  const sharedQuery = query(
+    todoListsCollection,
+    where("collaboratorUids", "array-contains", userId),
+    orderBy("createdAt", "desc"),
+  );
 
-  return snapshot.docs.map((snapshotDoc) => {
-    const data = snapshotDoc.data();
+  const [ownedSnapshot, sharedSnapshot] = await Promise.all([
+    getDocs(ownedQuery),
+    getDocs(sharedQuery),
+  ]);
 
-    return {
-      id: snapshotDoc.id,
-      title: String(data.title ?? ""),
-      userId: String(data.userId ?? ""),
-      createdAt: (data.createdAt as Timestamp | null) ?? null,
-      updatedAt: (data.updatedAt as Timestamp | null) ?? null,
-    };
-  });
+  const allLists = new Map<string, TodoList>();
+
+  for (const d of ownedSnapshot.docs) {
+    allLists.set(d.id, parseTodoListDoc(d));
+  }
+  for (const d of sharedSnapshot.docs) {
+    if (!allLists.has(d.id)) {
+      allLists.set(d.id, parseTodoListDoc(d));
+    }
+  }
+
+  return Array.from(allLists.values());
 }

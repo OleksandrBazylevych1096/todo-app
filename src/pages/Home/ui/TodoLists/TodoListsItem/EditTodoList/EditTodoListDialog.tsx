@@ -10,7 +10,7 @@ import {
 } from "@/shared/ui/dialog";
 import { Field, FieldError } from "@/shared/ui/field";
 import { Input } from "@/shared/ui/input";
-import { type TodoList } from "@/pages/Home/api/todoListsApi";
+import type { TodoList } from "@/shared/types/todoList";
 
 import { useEditTodoList } from "./useEditTodoList";
 

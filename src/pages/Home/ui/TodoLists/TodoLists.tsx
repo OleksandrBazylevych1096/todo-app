@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/shared/ui/card";
 
 import { getTodoLists } from "../../api/todoListsApi";
 import { TodoListsItem } from "./TodoListsItem/TodoListsItem";
-import { getTodoListsQueryKey } from "../../lib/getTodoListsQueryKey";
+import { getTodoListsQueryKey } from "@/shared/lib/queryKeys";
 
 type TodoListsProps = {
   userId: string;

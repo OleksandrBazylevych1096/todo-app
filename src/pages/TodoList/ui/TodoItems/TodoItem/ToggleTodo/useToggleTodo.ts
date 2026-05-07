@@ -1,5 +1,5 @@
 import { toggleTodo, type Todo } from "@/pages/TodoList/api/todosApi";
-import { getTodosQueryKey } from "@/pages/TodoList/lib/getTodosQueryKey";
+import { getTodosQueryKey } from "@/shared/lib/queryKeys";
 import { useQueryClient, useMutation } from "@tanstack/react-query";
 
 export const useToggleTodo = (listId: string, todo: Todo) => {

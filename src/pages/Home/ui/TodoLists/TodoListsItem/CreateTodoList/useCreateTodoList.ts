@@ -1,5 +1,5 @@
 import { createTodoList } from "@/pages/Home/api/todoListsApi";
-import { getTodoListsQueryKey } from "@/pages/Home/lib/getTodoListsQueryKey";
+import { getTodoListsQueryKey } from "@/shared/lib/queryKeys";
 import {
   todoListSchema,
   type TodoListFormValues,
@@ -9,7 +9,7 @@ import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 
-export const useCreateTodoList = (userId: string) => {
+export const useCreateTodoList = (userId: string, ownerEmail: string) => {
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
   const {
@@ -41,7 +41,7 @@ export const useCreateTodoList = (userId: string) => {
   });
 
   const onSubmit: SubmitHandler<TodoListFormValues> = ({ title }) => {
-    createTodoListMutation.mutate({ title, userId });
+    createTodoListMutation.mutate({ title, userId, ownerEmail });
   };
 
   const handleOpenChange = (nextOpen: boolean) => {

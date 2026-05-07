@@ -11,7 +11,7 @@ import {
 } from "@/shared/ui/dialog";
 
 import { useDeleteTodoList } from "./useDeleteTodoList";
-import type { TodoList } from "@/pages/Home/api/todoListsApi";
+import type { TodoList } from "@/shared/types/todoList";
 
 type DeleteTodoListDialogProps = {
   todoList: TodoList;

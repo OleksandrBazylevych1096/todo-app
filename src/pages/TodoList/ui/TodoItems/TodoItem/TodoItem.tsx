@@ -1,4 +1,5 @@
 import type { Todo } from "@/pages/TodoList/api/todosApi";
+import type { UserRole } from "@/pages/TodoList/lib/useUserRole";
 import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { Checkbox } from "@/shared/ui/checkbox";
 import { EditTodoDialog } from "./EditTodo/EditTodoDialog";
@@ -8,10 +9,12 @@ import { useToggleTodo } from "./ToggleTodo/useToggleTodo";
 type TodoItemProps = {
   listId: string;
   todo: Todo;
+  role: UserRole;
 };
 
-export function TodoItem({ listId, todo }: TodoItemProps) {
+export function TodoItem({ listId, todo, role }: TodoItemProps) {
   const { handleToggle, isToggling } = useToggleTodo(listId, todo);
+  const canEdit = role === "owner" || role === "admin";
 
   return (
     <Card>
@@ -20,17 +23,18 @@ export function TodoItem({ listId, todo }: TodoItemProps) {
           checked={todo.completed}
           onCheckedChange={handleToggle}
           disabled={isToggling}
-          aria-label={`Mark "${todo.title}" as ${todo.completed ? "incomplete" : "complete"}`}
         />
         <CardTitle
           className={todo.completed ? "line-through text-muted-foreground" : ""}
         >
           {todo.title}
         </CardTitle>
-        <div className="flex gap-2">
-          <EditTodoDialog listId={listId} todo={todo} />
-          <DeleteTodoDialog listId={listId} todo={todo} />
-        </div>
+        {canEdit && (
+          <div className="flex gap-2">
+            <EditTodoDialog listId={listId} todo={todo} />
+            <DeleteTodoDialog listId={listId} todo={todo} />
+          </div>
+        )}
       </CardHeader>
       {todo.description && (
         <CardContent>

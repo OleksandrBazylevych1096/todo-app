@@ -1,8 +1,6 @@
-import {
-  updateTodoListTitle,
-  type TodoList,
-} from "@/pages/Home/api/todoListsApi";
-import { getTodoListsQueryKey } from "@/pages/Home/lib/getTodoListsQueryKey";
+import { updateTodoListTitle } from "@/pages/Home/api/todoListsApi";
+import type { TodoList } from "@/shared/types/todoList";
+import { getTodoListsQueryKey } from "@/shared/lib/queryKeys";
 import {
   todoListSchema,
   type TodoListFormValues,

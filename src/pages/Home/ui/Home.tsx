@@ -42,7 +42,7 @@ export function HomePage() {
       </div>
 
       <div>
-        <CreateTodoListDialog userId={user.uid} />
+        <CreateTodoListDialog userId={user.uid} ownerEmail={user.email ?? ""} />
       </div>
 
       <TodoLists userId={user.uid} />

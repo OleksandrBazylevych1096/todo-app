@@ -3,7 +3,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { routePaths } from "@/shared/config/routePaths";
-import { getAuthErrorMessage } from "@/shared/lib/getAuthErrorMessage";
+import { getAuthErrorMessage } from "@/shared/lib/auth/getAuthErrorMessage";
 import { Button } from "@/shared/ui/button";
 import {
   Field,
